@@ -1,3 +1,5 @@
+[Csharp8](https://github.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/wiki/Csharp8)
+
 - [MEMBROS SOMENTE LEITURA (Readonly members)](#membros-somente-leitura)
 - [MÉTODOS DE INTERFACE PADRÃO (Default interface methods)](#métodos-de-interface-padrão)
   - [Adicionar Métodos à Interface Padrão](#adicionar-métodos-à-interface-padrão)
@@ -8,8 +10,6 @@
   - [Pattern de propriedade](#pattern-de-propriedade)
   - [Pattern de tupla](#pattern-de-tupla)
   - [Pattern posicionais](#pattern-posicionais)
-
-[Csharp8]()
 - [DECLARAÇÕES USING (Using declarations)](#declarações-using)
 - [FUNÇÕES LOCAIS ESTÁTICAS (Static local functions)](#funções-locais-estáticas)
 - [REF STRUCTS DESCARTÁVEIS (Disposable ref structs)](#ref-structs-descartáveis)
@@ -29,8 +29,7 @@
 - [APRIMORAMENTO DE STRINGS TEXTUAIS INTERPOLADAS(Enhancement of interpolated verbatim strings)](#aprimoramento-de-strings-textuais-interpoladas)
 
 
-
-[Csharp9]()
+[Csharp9](https://github.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/wiki/Csharp9)
 - [SETTERS INIT (Init only setters)](#setters-init)
 - [REGISTROS (Records)](#registros)<br>
   - [Copiar e clonar Membros (Copy and clone Members)](#1---copiar-e-clonar-membros)
