@@ -1,38 +1,67 @@
-Csharp 9.0
-https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9
+[Csharp 9.0](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9)
 
-CONFIGURANDO O C# 9
+- [CONFIGURANDO O C# 9](#configurando-o-c-9)
+- [Solução de problemas](#solução-de-problemas)
 
-Configurar com C # 9 é basicamente o mesmo que configurar com .NET Preview 5. E, felizmente para você, temos um guia brilhante aqui: https://dotnetcoretutorials.com/2020/05/22/ Getting-started-with-net-5-and-the-msbuild-net-5-cliffnotes/. Mas para as notas precipitadas desse post:
+### CONFIGURANDO O C# 9
 
-•	Certifique-se de que sua versão do Visual Studio 2019 seja pelo menos 16.7 clicando em Help => Check For Updates dentro do Visual Studio. Em caso de dúvida, atualize.
+Configurar com C# 9 é basicamente o mesmo que configurar com .NET Preview 5. 
+- Certifique-se de que sua versão do Visual Studio 2019 seja pelo menos 16.7 clicando em Help => Check For Updates dentro do Visual Studio. Em caso de dúvida, atualize.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/vs167.png" alt="Image" width="100%" />
+</p>
+
+
+
+- Vá em Ferramentas => Opções dentro de Ambiente, selecione “Versão Prévia de recursos” e marque a caixa que diz “Usar versão prévia do SDK do .NET Core”. Em seguida, reinicie o Visual Studio.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/versaoprevia.png" alt="Image" width="100%" />
+</p>
+
  
 
-•	Vá em Ferramentas => Opções dentro de Ambiente, selecione “Versão Prévia de recursos” e marque a caixa que diz “Usar versão prévia do SDK do .NET Core”. Em seguida, reinicie o Visual Studio.
- 
+- Baixe e instale um SDK do [.NET 5](https://dotnet.microsoft.com/download/dotnet/5.0) compatível com a versão de VS 2019 instalada:
 
-•	Baixe e instale um SDK do .NET 5 compatível com a versão de VS 2019 instalada:
-https://dotnet.microsoft.com/download/dotnet/5.0
- 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/versaoinstalada.png" alt="Image" width="100%" />
+</p>
 
- 
 
-•	Após a instalação, você pode executar o comando dotnet info em um prompt de comando:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/sdknet5.png" alt="Image" width="100%" />
+</p>
+
+
+- Após a instalação, você pode executar o comando dotnet info em um prompt de comando:
 dotnet –info
- 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/dotnetinfo.png" alt="Image" width="100%" />
+</p>
+
 
 Depois que o SDK do .NET 5 Preview estiver instalado e configurado. Para qualquer projeto existente que você deseja testar em execução no .NET 5 (por exemplo, um pequeno aplicativo de console), tudo o que você precisa fazer é brir o arquivo .csproj. Para abrir o arquivo de projeto * .csproj: Clique com o botão direito do mouse no Gerenciador de Soluções e escolha Editar Arquivo de Projeto.:
- 
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/editararquivo.png" alt="Image" width="100%" />
+</p>
+
+
+```xml
 <Project Sdk = "Microsoft.NET.Sdk" > 
 <PropertyGroup>
   		 <OutputType> Exe </OutputType>
   		 <TargetFramework> netcoreapp3.1 </TargetFramework>
 </PropertyGroup>
 </Project>
+```
 
 Para :
 
+```xml
 <Project Sdk = "Microsoft.NET.Sdk" > 
 <PropertyGroup>
  <OutputType> Exe </OutputType> 
@@ -40,60 +69,31 @@ Para :
 <LangVersion> 9.0 </LangVersion> 
 </PropertyGroup> 
 </Project>
+```
 
 Observe que alguns modelos, como aplicativos de console, não solicitam a versão do SDK ao criar um novo projeto, eles apenas usam o SDK mais recente disponível. Nesse caso, seu “padrão” para Visual Studio repentinamente se torna uma prévia do SDK do .NET Core. 
 
-Solução de problemas
+### Solução de problemas
 
 Se você fez tudo isso e obteve um destes erros:
-•	Os assemblies de referência para .NET Framework, Version = v5.0 não foram encontrados. 
-•	Opção inválida '9.0' para / langversion. Use '/ langversion :?' para listar os valores suportados.
+- Os assemblies de referência para .NET Framework, Version = v5.0 não foram encontrados. 
+- Opção inválida '9.0' para / langversion. Use '/ langversion :?' para listar os valores suportados.
 
 Então aqui está sua lista de solução de problemas rápida e fácil:
-•	Tem certeza de que tem o SDK do .NET 5 mais recente instalado? Lembre-se de que é o SDK, não o runtime, e é .NET 5.
-•	Tem certeza de que o Visual Studio está atualizado? Mesmo se você tiver o SDK instalado, o Visual Studio segue suas próprias regras e precisa ser atualizado.
-•	Você está usando o Visual Studio 2019? Qualquer versão anterior não funcionará.
-•	Tem certeza de que ativou os SDKs de visualização? Lembre-se de Ferramentas => Opções e, em seguida, “Visualizar Recurso”
-•	Para rodar par Visual Studio 2019 version 16.8 e superior, requer o .NET 5 SDK preview 8. NoVisual Studio 2019 version 16.7 e superior, requer o .NET 5 SDK preview 7. O próprio SDK define um VS mínimo que ele suporta e não carregará nas versões do VS antes desse valor para evitar comportamento interrompido. Cada pré-lançamento contínuo do .NET e do SDK será enviado junto com um pré-lançamento do 16.8 VS com o qual são testados. Por exemplo, .NET 5 preview 8 fornecido com o Visual Studio preview 2. RC1 enviado com preview 3. Recomendamos que você use essas combinações juntas para teste, pois eles têm alguns componentes compartilhados e dependências que farão os cenários funcionarem melhor E2E.
-Releases	Visual Studio 2019 Preview
-September 14, 2020	version 16.8 Preview 3.1New release icon
-August 31, 2020	Visual Studio 2019 version 16.8 Preview 2.1
-August 25, 2020	Visual Studio 2019 version 16.8 Preview 2
-August 5, 2020	Visual Studio 2019 version 16.8 Preview 1
+- Tem certeza de que tem o SDK do .NET 5 mais recente instalado? Lembre-se de que é o SDK, não o runtime, e é .NET 5.
+- Tem certeza de que o Visual Studio está atualizado? Mesmo se você tiver o SDK instalado, o Visual Studio segue suas próprias regras e precisa ser atualizado.
+- Você está usando o Visual Studio 2019? Qualquer versão anterior não funcionará.
+- Tem certeza de que ativou os SDKs de visualização? Lembre-se de Ferramentas => Opções e, em seguida, “Visualizar Recurso”
+- Para rodar par Visual Studio 2019 version 16.8 e superior, requer o .NET 5 SDK preview 8. NoVisual Studio 2019 version 16.7 e superior, requer o .NET 5 SDK preview 7. O próprio SDK define um VS mínimo que ele suporta e não carregará nas versões do VS antes desse valor para evitar comportamento interrompido. Cada pré-lançamento contínuo do .NET e do SDK será enviado junto com um pré-lançamento do 16.8 VS com o qual são testados. Por exemplo, .NET 5 preview 8 fornecido com o Visual Studio preview 2. RC1 enviado com preview 3. Recomendamos que você use essas combinações juntas para teste, pois eles têm alguns componentes compartilhados e dependências que farão os cenários funcionarem melhor E2E.
+
+|     Releases              |     Visual   Studio 2019 Preview                   |
+|---------------------------|----------------------------------------------------|
+|     September 14, 2020    |     version 16.8 Preview 3.1New release icon       |
+|     August 31, 2020       |     Visual Studio 2019 version 16.8 Preview 2.1    |
+|     August 25, 2020       |     Visual Studio 2019 version 16.8 Preview 2      |
+|     August 5, 2020        |     Visual Studio 2019 version 16.8 Preview 1      |
 
 Uma nova versão de amostra do .NET 5/C# 9 é lançada a cada poucos meses. Portanto, se você estiver lendo sobre um novo recurso C# 9 ou .NET 5 que alguém está usando, mas parece que não consegue fazê-lo funcionar, volte sempre para https://dotnet.microsoft.com/download/dotnet/5.0 e baixe a última versão de visualização e instale. Semelhante ao Visual Studio, embora normalmente não seja um problema, tente mantê-lo atualizado, já que muitas vezes os recursos mais recentes que não funcionam são simplesmente porque estou em uma versão que estava perfeitamente bem um mês atrás, mas agora está desatualizada.
-
-O c# 9,0 adiciona os seguintes recursos e aprimoramentos à linguagem C#:
-init somente Setters	Init only setters
-Registros	Records
-1.	Copiar e clonar Membros	1.	Copy and clone Members
-•	Expressões With	•	With expressions
-2.	Métodos para comparações de igualdade com base em valor como Equals(objeto), IEquatable<T>	2.	Methods for equality comparisons based on value such as Equals (object), IEquatable <T>
-•	sobrecargas Equals	•	Equals overloads
-•	GetHashCode ()	•	GetHashCode ()
-•	operator == e operator !=	•	operator == and operator! =
-•	EqualityContract	•	EqualityContract
-3.	Override de GetHashCode()	3.	Override GetHashCode()
-4.	PrintMembers e ToString()	4.	PrintMembers and ToString ()
-5.	Método Construct/Deconstruct com registros posicionais simplificados	5.	Construct/Deconstruct method with simplified positional registers
-•	Registros Posicionais	•	Positional Records
-Instruções de nível superior	Top-level statements
-Melhorias na correspondência de padrões	Pattern matching enhancements
-Desempenho e interoperabilidade	Performance and interoperability
-•	Inteiros de tamanho nativo	•	Native sized integers
-•	Ponteiros de função	•	Function pointers
-•	Suprimir emissão do sinalizador localsinit	•	Suppress emitting localsinit flag
-Aprimoramento da tipagem	Typing improvement
-•	Expressões new com Target-typing	•	Target-typed new expressions
-•	Expressões condicionais Target-typing	•	Target-typed conditional expressions
-•	Tipos de retorno covariantes	•	Covariant return types
-funções anônimas estáticas	static anonymous functions
-GetEnumeratorSuporte de extensão para foreach loops	Extension GetEnumerator support for foreach loops
-Parâmetros discard de lambda	Lambda discard parameters
-Atributos em funções locais	Attributes on local functions
-Suporte para geradores de código	Support for code generators
-•	Inicializadores de módulo	•	Module initializers
-•	Novos recursos para métodos parciais	•	New features for partial methods
 
 
 ### SETTERS INIT
