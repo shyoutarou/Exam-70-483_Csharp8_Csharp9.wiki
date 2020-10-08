@@ -1,126 +1,142 @@
 Csharp 08
 https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-8
 
-HABILITANDO O C# 8
+- [HABILITANDO O C# 8](#habilitando-o-c-8)
+- [Padrões do compilador](#padrões-do-compilador)
+- [Substituir um padrão](#substituir-um-padrão)
+- [Editar o arquivo de projeto](#editar-o-arquivo-de-projeto)
+- [Configurar vários projetos](#configurar-vários-projetos)
+
+### HABILITANDO O C# 8
 
 A primeira etapa é garantir que estejamos usando o Visual Studio 2019 versão 16.3 ou superior. Verifique no menu Ajuda > Informações sobre o Visual Studio.
  
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/vs163.png" alt="Image" width="100%" />
+</p>
+
 Em seguida, precisamos configurar o projeto para o C# 8. Se estivermos acostumados a trabalhar com o Visual Studio, talvez espere alterar de maneira simples a configuração de um projeto. Antes era só ir para Compilar da janela de propriedades do projeto e selecionar a versão do idioma C# :
  
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/configurarvs.png" alt="Image" width="100%" />
+</p>
+
 
 Infelizmente, isso não funciona mais. Sob as novas regras, a versão padrão do C# é determinada por qual framework estamos direcionando. Os compiladores do C# que fazem parte da instalação do Visual Studio 2017 ou de versões anteriores do SDK do .NET Core são direcionados ao C# 7.0 por padrão. O C# 8,0 tem suporte apenas no .NET Core 3. x e em versões mais recentes. Muitos dos recursos mais recentes exigem recursos de biblioteca e tempo de execução introduzidos no .NET Core 3. x: 
-•	A implementação de interface padrão requer novos recursos no .net Core 3,0 CLR.
-•	Os fluxos assíncronos exigem os novos tipos:
-o	System.IAsyncDisposable, 
-o	System.Collections.Generic.IAsyncEnumerable<T> 
-o	System.Collections.Generic.IAsyncEnumerator<T> .
-•	Índices e intervalos exigem os novos tipos System.Index e System.Range .
-•	Os tipos de referência anuláveis fazem uso de vários atributos para fornecer avisos melhores. Esses atributos foram adicionados no .NET Core 3,0. Outras estruturas de destino não foram anotadas com nenhum desses atributos. Isso significa que os avisos anuláveis podem não refletir com precisão possíveis problemas.
+- A implementação de interface padrão requer novos recursos no .net Core 3,0 CLR.
+- Os fluxos assíncronos exigem os novos tipos:
+    - System.IAsyncDisposable, 
+    - System.Collections.Generic.IAsyncEnumerable<T> 
+    - System.Collections.Generic.IAsyncEnumerator<T> .
+- Índices e intervalos exigem os novos tipos System.Index e System.Range .
+- Os tipos de referência anuláveis fazem uso de vários atributos para fornecer avisos melhores. Esses atributos foram adicionados no .NET Core 3,0. Outras estruturas de destino não foram anotadas com nenhum desses atributos. Isso significa que os avisos anuláveis podem não refletir com precisão possíveis problemas.
 
 O C# 9,0 tem suporte apenas no .NET 5 e em versões mais recentes.
 
-Padrões do compilador
+### Padrões do compilador
 
 O compilador determina um padrão com base nestas regras:
-Estrutura de destino	version	Padrão da versão da linguagem C#
-.NET	5	C# 9,0
-.NET Core	3.x	C# 8.0
-.NET Core	2. x	C# 7.3
-.NET Standard	2.1	C# 8.0
-.NET Standard	2.0	C# 7.3
-.NET Standard	1.x	C# 7.3
-.NET Framework	all	C# 7.3
+
+|     Estrutura de destino    |     version    |     Padrão da versão da linguagem C#    |
+|-----------------------------|----------------|-----------------------------------------|
+|     .NET                    |     5          |     C# 9,0                              |
+|     .NET Core               |     3.x        |     C# 8.0                              |
+|     .NET Core               |     2. x       |     C# 7.3                              |
+|     .NET Standard           |     2.1        |     C# 8.0                              |
+|     .NET Standard           |     2.0        |     C# 7.3                              |
+|     .NET Standard           |     1.x        |     C# 7.3                              |
+|     .NET Framework          |     all        |     C# 7.3                              |
 
 Abra o prompt de comando do desenvolvedor para o Visual Studioe execute o comando a seguir para ver a lista de versões de idioma disponíveis em seu computador.
+
+```bash
 csc -langversion:?
+```
+
 
 Questionando a opção de compilação -langversion como essa, imprimirá algo semelhante ao seguinte:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/langversion.png" alt="Image" width="100%" />
+</p>
  
 
 A tabela a seguir mostra todas as versões atuais da linguagem C#. Seu compilador pode não entender necessariamente todos os valores se for mais antigo. Se você instalar o .NET Core 3,0 ou posterior, terá acesso a todos os itens listados.
-Valor	Significado
-preview	O compilador aceita todas as sintaxes de linguagem válidas da versão prévia mais recente.
-latest	O compilador aceita a sintaxe da versão lançada mais recente do compilador (incluindo a versão secundária).
-latestMajor (default)	O compilador aceita a sintaxe da versão principal mais recente lançada do compilador.
-8.0	O compilador aceita somente a sintaxe incluída no C# 8.0 ou inferior.
-7.3	O compilador aceita somente a sintaxe incluída no C# 7.3 ou inferior.
-7.2	O compilador aceita somente a sintaxe incluída no C# 7.2 ou inferior.
-7.1	O compilador aceita somente a sintaxe incluída no C# 7.1 ou inferior.
-7	O compilador aceita somente a sintaxe incluída no C# 7.0 ou inferior.
-6	O compilador aceita somente a sintaxe incluída no C# 6.0 ou inferior.
-5	O compilador aceita somente a sintaxe incluída no C# 5.0 ou inferior.
-4	O compilador aceita somente a sintaxe incluída no C# 4.0 ou inferior.
-3	O compilador aceita somente a sintaxe incluída no C# 3.0 ou inferior.
-ISO-2(ou 2)	O compilador aceita apenas a sintaxe que está incluída em ISO/IEC 23270:2006 C# (2,0).
+
+|     Valor                    |     Significado         |
+|------------------------------|-------------------------|
+|     preview                  |     O compilador aceita todas as sintaxes de linguagem válidas da versão   prévia mais recente.     |
+|     latest                   |     O compilador aceita a sintaxe da versão lançada mais recente do   compilador (incluindo a versão secundária).    |
+|     latestMajor (default)    |     O compilador aceita a sintaxe da versão principal mais recente   lançada do compilador.     |
+|     8.0     |     O compilador aceita somente a sintaxe incluída no C# 8.0 ou inferior.     |
+|     7.3     |     O compilador aceita somente a sintaxe incluída no C# 7.3 ou inferior.       |
+|     7.2    |     O compilador aceita somente a sintaxe incluída no C# 7.2 ou inferior.          |
+|     7.1  |     O compilador aceita somente a sintaxe incluída no C# 7.1 ou inferior.       |
+|     7    |     O compilador aceita somente a sintaxe incluída no C# 7.0 ou inferior.    |
+|     6      |     O compilador aceita somente a sintaxe incluída no C# 6.0 ou inferior.       |
+|     5      |     O compilador aceita somente a sintaxe incluída no C# 5.0 ou inferior.         |
+|     4      |     O compilador aceita somente a sintaxe incluída no C# 4.0 ou inferior.        |
+|     3      |     O compilador aceita somente a sintaxe incluída no C# 3.0 ou inferior.       |
+|     ISO-2(ou 2)   |     O compilador aceita apenas a sintaxe que está incluída em ISO/IEC   23270:2006 C# (2,0).                         |
 
 Para saber qual versão de idioma você está usando no momento, coloque #error em seu código. Isso faz com que o compilador produza um diagnóstico, CS8304, com uma mensagem que contém a versão do compilador que está sendo usada e a versão atual do idioma selecionado.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/idiomaselecionado.png" alt="Image" width="100%" />
+</p>
+ 
  
 
 Somente o .NET Core 3.0 e o .NET Standard 2.1 possuem o C# 8, o restante começa com o C# 7.3. Crie um projeto console Core 3.0:
- 
 
-Substituir um padrão
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shyoutarou/Exam-70-483_Csharp8_Csharp9/master/.github/consolecore.png" alt="Image" width="100%" />
+</p>
+ 
+### Substituir um padrão
 
 Se precisar especificar sua versão do C# explicitamente, poderá fazer isso de várias maneiras:
 1.	Edite manualmente o arquivo de projeto (csproj).
 2.	Definir a versão da linguagem para vários projetos em um subdiretório.
 3.	Configure a -langversion opção do compilador.
 
-Editar o arquivo de projeto
+### Editar o arquivo de projeto
 
 É possível definir a versão da linguagem em seu arquivo de projeto. Por exemplo, se você quiser explicitamente acesso às versões prévias dos recursos, adicione um elemento como este:
 
+```xml
 <PropertyGroup>
 <LangVersion>preview</LangVersion>    OU    <LangVersion>8.0</LangVersion>
 </PropertyGroup>
+```
 
 O valor preview usa a versão prévia mais recente da linguagem C# compatível com seu compilador. Se estivermos usando um formato de projeto moderno, podemos abri-lo clicando duas vezes no projeto no Solution Explorer. Podemos reconhecer esse formato porque a raiz do arquivo XML é parecida com esta:
 
+```xml
 <Project Sdk="Microsoft.NET.Sdk">
+```
+
 
 Se estivermos usando o formato do projeto legado, podemos editá-lo diretamente, mas será um pouco mais complicado. Uma opção é fechar o Visual Studio e usar o bloco de notas ou algum editor de texto. Como alternativa, podemos instalar o Power Commands do Visual Studio, que adiciona um comando "Edit Project File". Para referência, a raiz do arquivo XML será mais ou menos assim:
 
+```xml
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+```
 
-Configurar vários projetos
+### Configurar vários projetos
 
-Para configurar vários projetos, você pode criar um arquivo Directory. Build. props que contém o <LangVersion> elemento. Normalmente, você faz isso no diretório da solução. Adicione o seguinte a um arquivo Directory. Build. props no diretório da solução:
+Para configurar vários projetos, você pode criar um arquivo Directory. Build. props que contém o ```<LangVersion>``` elemento. Normalmente, você faz isso no diretório da solução. Adicione o seguinte a um arquivo Directory. Build. props no diretório da solução:
 
+
+```xml
 <Project>
-<PropertyGroup>
-<LangVersion>preview</LangVersion>
-</PropertyGroup>
+    <PropertyGroup>
+        <LangVersion>preview</LangVersion>
+    </PropertyGroup>
 </Project>
+```
 
-As compilações em todos os subdiretórios do diretório que contém esse arquivo usarão a versão preview C#. Para obter mais informações, confira o artigo sobre como personalizar o build. C # 8.0 adiciona os seguintes recursos e aprimoramentos à linguagem C #:
-Membros somente leitura	Readonly members
-Métodos de interface padrão	Default interface methods
-•	Adicionar Métodos à Interface Padrão	•	Add Methods to the Standard Interface
-•	Fornecer Parâmetros à Interface Padrão	•	Provide Parameters to the Standard Interface
-•	Estenda a implementação padrão	•	Extend the standard implementation
-Aprimoramentos de correspondência de padrões	Pattern matching enhancements
-•	expressões Switch	•	Switch expressions
-•	Padrões de propriedade	•	Property patterns
-•	Padrões de tupla	•	Tuple patterns
-•	Padrões posicionais	•	Positional patterns
-Declarações Using	Using declarations
-Funções locais estáticas	Static local functions
-Ref structs descartáveis	Disposable ref structs
-Tipos de referência anuláveis	Nullable reference types
-•	Escolher uma estratégia para tipos de referência anuláveis	•	Choose a strategy for nullable reference types
-Streams assíncronos	Asynchronous streams
-•	CanceledToken	•	CanceledToken
-Descartável assíncrono	Asynchronous disposable
-Índices e intervalos	Indices and ranges
-Atribuição de coalescência nula	Null-coalescing assignment
-•	Tipos anuláveis	•	Nullable types
-•	Operador de Coalescência Nula ??	•	Null Coalescence Operator ??
-Tipos construídos não gerenciados	Unmanaged constructed types
-Stackalloc em expressões aninhadas	Stackalloc in nested expressions
-•	System.Span<T> ou System.ReadOnlySpan<T>	•	System.Span <T> or System.ReadOnlySpan <T>
-•	Por um tipo ponteiro	•	By a pointer type
-Aprimoramento de strings textuais interpoladas	Enhancement of interpolated verbatim strings
+As compilações em todos os subdiretórios do diretório que contém esse arquivo usarão a versão preview C#. Para obter mais informações, confira o artigo sobre como personalizar o build.  C# 8.0 adiciona os seguintes recursos e aprimoramentos à linguagem  C#:
 
 
 ### MEMBROS SOMENTE LEITURA
